@@ -45,7 +45,7 @@ spec:
       terminationGracePeriodSeconds: 10
       securityContext:
         # added as a supplementary group to the container, so the data volume is writable whatever the
-        # image's user is (65532 "java" from 0.16.1, 185 before)
+        # image's user is (65532 "java" from 0.17.0, 185 before)
         fsGroup: 65532
       volumes:
       {{- if $caCert }}
@@ -72,7 +72,7 @@ spec:
               cpu: {{ .Values.aggregator.resources.requests.cpu }}
               memory: {{ .Values.aggregator.resources.requests.memory }}
           env:
-            # heap: 50% of the memory limit. JAVA_TOOL_OPTIONS for the Chainguard-based image (0.16.1+),
+            # heap: 50% of the memory limit. JAVA_TOOL_OPTIONS for the Chainguard-based image (0.17.0+),
             # JAVA_MAX_MEM_RATIO for older images that start through run-java.sh.
             - name: JAVA_TOOL_OPTIONS
               value: "-XX:MaxRAMPercentage=50.0"
@@ -198,8 +198,8 @@ spec:
               mountPath: /etc/kafka
               readOnly: true
             {{- end }}
-            # Quarkus reads config/ from the working directory: /app for images 0.16.1+ (Chainguard),
-            # /deployments for older ones (UBI). Drop the second mount once the default image is 0.16.1+.
+            # Quarkus reads config/ from the working directory: /app for images 0.17.0+ (Chainguard),
+            # /deployments for older ones (UBI). Drop the second mount once the default image is 0.17.0+.
             - name: aggregator-config
               mountPath: /app/config
             - name: aggregator-config

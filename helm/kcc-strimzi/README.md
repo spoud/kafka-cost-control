@@ -24,6 +24,37 @@ An image you set in your values, such as `strimzi.contextOperator.image` for the
 variant, stays as you set it: a new chart moves only the images you leave unset. Bump it to the
 chart's `appVersion` yourself.
 
+## Upgrading to 0.9.9
+
+The images move from release 0.16.0 to 0.17.0. The aggregator now runs on Quarkus 4 and on
+Chainguard's minimal JRE (OpenJDK 27) instead of Red Hat's UBI OpenJDK 21 image. The new JDK is a
+fixed build for CVE-2026-114938 ("Java4Shell").
+
+- The aggregator runs as the image's nonroot user `java` (UID/GID 65532) from `/app`, no longer as
+  `jboss` (185) from `/deployments`. Remove `aggregator.securityContext.runAsUser`/`runAsGroup: 185`
+  from your values if you copied them from an older chart: since 0.9.7 the chart doesn't set them,
+  and the pod's `fsGroup` (65532) keeps the data volume writable.
+- A configuration file goes to `/app/config/`. The chart mounts its config at both paths for now.
+- `JAVA_OPTS`, `JAVA_OPTS_APPEND` and `JAVA_MAX_MEM_RATIO` are no longer read by the image (they
+  were `run-java.sh` variables). The heap is set with `JAVA_TOOL_OPTIONS=-XX:MaxRAMPercentage=...`,
+  which the chart sets to 50%. Pass other JVM options in `JDK_JAVA_OPTIONS`, e.g. via
+  `aggregator.extraEnv`.
+- Writable mounts must allow execution: Kafka Streams (RocksDB) and DuckDB extract native libraries
+  into `/tmp`. The chart's `emptyDir` volumes do.
+- The `-v1beta2` operator image moves to `0.17.0-v1beta2`: bump it yourself if you set it.
+
+## Upgrading to 0.9.8
+
+New `aggregator.extraEnv`: extra environment variables for the aggregator, appended after the
+chart's own. No other change.
+
+## Upgrading to 0.9.7
+
+Prepares for the Chainguard-based aggregator image (0.17.0) while still running 0.16.0: the chart
+no longer sets the aggregator's `runAsUser`/`runAsGroup` (each image runs as its own nonroot user),
+the pod gets `fsGroup: 65532`, the config is also mounted at `/app/config`, and the heap is set with
+`JAVA_TOOL_OPTIONS` next to `JAVA_MAX_MEM_RATIO`. Both images work with these settings.
+
 ## Upgrading to 0.9.6
 
 The images move from release 0.15.0 to 0.16.0. Bills become lines, each shared by the usage of the
