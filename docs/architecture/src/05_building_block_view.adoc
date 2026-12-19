@@ -133,13 +133,15 @@ a|
 `AdminClient` to list all topics, partition count and replication factor
 | registered schemas for a topic
 a| http requests to schema registry needed.
-1. `GET {{schema_registry_url}}/schemas/`
-2. Group by topic and create gauge metric for schema count by topic
-WARNING:: Does not account for soft deleted topics in confluent cloud! Possible sanity check: sum of all schemas should equal total number of schemas reported by
+
+. `GET {{schema_registry_url}}/schemas/`
+. Group by topic and create gauge metric for schema count by topic
+
+WARNING: Does not account for soft deleted topics in confluent cloud! Possible sanity check: sum of all schemas should equal total number of schemas reported by
 `https://api.telemetry.confluent.cloud/v2/metrics/cloud/descriptors/metrics?resource_type=schema_registry`
 If the sum is smaller, then soft deletes were made (using the max version number might yield a better result in this case).
-WARNING:: If a non default naming strategy is used for subjects, then linking schemas/subjects to topics is not possible for all schemas.
-a|
+
+WARNING: If a non default naming strategy is used for subjects, then linking schemas/subjects to topics is not possible for all schemas.
 |===
 [plantuml, target=, format=svg]
 ....

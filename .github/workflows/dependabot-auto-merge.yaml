@@ -5,6 +5,10 @@ on:
       - 'frontend/**'
       - 'aggregator/**'
       - 'strimzi-operator/**'
+      - 'kafka-scraper/**'
+      - 'confluent-agent/**'
+      # GitHub Actions bumps (.github/workflows/**) are deliberately not listed: GITHUB_TOKEN
+      # cannot merge changes to workflow files, so those PRs still need a manual merge.
 
 permissions:
   contents: write
