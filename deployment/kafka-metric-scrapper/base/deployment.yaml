@@ -20,7 +20,7 @@ spec:
             optional: false
       containers:
         - name: telegraf
-          image: telegraf:1.40.1-alpine
+          image: telegraf:1.40.4-alpine
           imagePullPolicy: IfNotPresent
           resources:
             limits:
