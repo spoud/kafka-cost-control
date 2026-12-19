@@ -152,7 +152,6 @@ quarkus:
     # bad input (e.g. a price without a unit) should say what's wrong, not "System error"
     show-runtime-exception-message: jakarta.ws.rs.BadRequestException
     ui:
-      enable: true
       root-path: /graphql-ui
       always-include: true
   log:
