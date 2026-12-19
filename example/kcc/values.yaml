@@ -122,7 +122,7 @@ aggregator:
   securityContext:
     allowPrivilegeEscalation: false
     runAsNonRoot: true
-    # No runAsUser/runAsGroup: the container runs as its image's nonroot user (65532 "java" from 0.16.1,
+    # No runAsUser/runAsGroup: the container runs as its image's nonroot user (65532 "java" from 0.17.0,
     # 185 before). The pod's fsGroup (65532) makes the data volume writable for either.
     readOnlyRootFilesystem: true
     capabilities:

@@ -16,7 +16,7 @@ spec:
       terminationGracePeriodSeconds: 10
       securityContext:
         # added as a supplementary group to the container, so the data volume is writable whatever the
-        # image's user is (65532 "java" from 0.16.1, 185 before)
+        # image's user is (65532 "java" from 0.17.0, 185 before)
         fsGroup: 65532
       containers:
         - name: kafka-cost-control

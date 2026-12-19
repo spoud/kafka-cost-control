@@ -80,7 +80,7 @@ strimzi:
     enabled: true
     # Older Strimzi Cluster Operator installs (pre-0.49.0) only serve "v1beta2" for the KafkaUser/KafkaTopic
     # CRDs -- use the "-v1beta2" image tag variant in that case (e.g. "0.6.4-v1beta2" instead of "0.6.4").
-    image: spoud/kafka-cost-control-strimzi-operator:0.16.0
+    image: spoud/kafka-cost-control-strimzi-operator:0.17.0
     # will be applied to the container
     securityContext:
       runAsUser: 185
@@ -142,7 +142,7 @@ aggregator:
       # comma-separated e-mail domains that may sign in; leave empty only for a provider that
       # contains nobody but your own users (not Google or Microsoft)
       allowedDomains: ""
-  image: spoud/kafka-cost-control:0.16.0
+  image: spoud/kafka-cost-control:0.17.0
   # Additional environment variables for the aggregator container, appended after the chart's own.
   # Example:
   # extraEnv:
@@ -161,7 +161,7 @@ aggregator:
   securityContext:
     allowPrivilegeEscalation: false
     runAsNonRoot: true
-    # No runAsUser/runAsGroup: the container runs as its image's nonroot user (65532 "java" from 0.16.1,
+    # No runAsUser/runAsGroup: the container runs as its image's nonroot user (65532 "java" from 0.17.0,
     # 185 before). The pod's fsGroup (65532) makes the data volume writable for either.
     readOnlyRootFilesystem: true
     capabilities:
@@ -189,7 +189,7 @@ ui:
   host: "kcc.host"
   # needs an ending slash (/)
   contextPath: "/"
-  image: spoud/kafka-cost-control-ui:0.16.0
+  image: spoud/kafka-cost-control-ui:0.17.0
   replicas: 1
   # Labels that will be added to the pod
   labels: { }
