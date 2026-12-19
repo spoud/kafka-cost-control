@@ -14,7 +14,7 @@
         <skipITs>false</skipITs>
         <quarkus.platform.artifact-id>quarkus-bom</quarkus.platform.artifact-id>
         <quarkus.platform.group-id>io.quarkus.platform</quarkus.platform.group-id>
-        <quarkus.platform.version>3.40.1.2</quarkus.platform.version>
+        <quarkus.platform.version>4.0.2</quarkus.platform.version>
 
         <sonar.organization>spoud</sonar.organization>
         <sonar.host.url>https://sonarcloud.io</sonar.host.url>
@@ -27,7 +27,7 @@
         <surefire-plugin.version>3.7.0</surefire-plugin.version>
         <kafka.version>4.4.0</kafka.version>
         <confluent.platform.version>8.4.1</confluent.platform.version>
-        <quarkus.langchain4j.version>1.15.1</quarkus.langchain4j.version>
+        <quarkus.langchain4j.version>2.0.0</quarkus.langchain4j.version>
     </properties>
     <dependencyManagement>
         <dependencies>
@@ -186,7 +186,7 @@
         </dependency>
         <dependency>
             <groupId>io.quarkus</groupId>
-            <artifactId>quarkus-junit5</artifactId>
+            <artifactId>quarkus-junit</artifactId>
             <scope>test</scope>
         </dependency>
         <dependency>
@@ -241,7 +241,7 @@
         </dependency>
         <dependency>
             <groupId>io.quarkus</groupId>
-            <artifactId>quarkus-junit5-mockito</artifactId>
+            <artifactId>quarkus-junit-mockito</artifactId>
             <scope>test</scope>
         </dependency>
         <dependency>

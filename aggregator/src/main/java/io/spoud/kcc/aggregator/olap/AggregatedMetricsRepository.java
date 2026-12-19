@@ -17,7 +17,6 @@ import io.spoud.kcc.aggregator.repository.MetricNameRepository;
 import io.spoud.kcc.data.AggregatedDataWindowed;
 import io.spoud.kcc.olap.domain.tables.AggregatedData;
 import io.spoud.kcc.olap.domain.tables.records.AggregatedDataRecord;
-import io.vertx.core.impl.ConcurrentHashSet;
 import jakarta.annotation.Nullable;
 import jakarta.enterprise.context.ApplicationScoped;
 import org.apache.commons.codec.digest.DigestUtils;
@@ -36,6 +35,7 @@ import java.util.*;
 import java.util.concurrent.ArrayBlockingQueue;
 import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
@@ -53,7 +53,7 @@ public class AggregatedMetricsRepository {
     private final BlockingQueue<AggregatedDataWindowed> rowBuffer;
     private final MetricNameRepository metricNameRepository;
     private final ObjectMapper OBJECT_MAPPER = new ObjectMapper();
-    private final Set<String> contextKeys = new ConcurrentHashSet<>();
+    private final Set<String> contextKeys = ConcurrentHashMap.newKeySet();
     /** The start of the last reprocess: windows before it are kept, so rebuilt copies of them aren't stored. */
     private volatile Instant rebuildFloor;
 
