@@ -70,6 +70,11 @@ strimzi:
   # The custom secret must have the same structure as the strimzi-generated one. (i.e. it should contain ca.crt, ca.p12, ca.password keys)
   clusterCaCertSecret: my-cluster-cluster-ca-cert
 
+  # apiVersion of the chart's KafkaTopic and KafkaUser resources. Empty: kafka.strimzi.io/v1 when the
+  # cluster serves it (Strimzi 0.49 and later), else kafka.strimzi.io/v1beta2. Set it when rendering
+  # without a cluster (helm template, some GitOps tools) against Strimzi 1.0 or later.
+  apiVersion: ""
+
   # TODO: actually add support for tls and none
   # "scram-sha-512" or "tls" or "none"
   auth: scram-sha-512
