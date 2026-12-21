@@ -5,7 +5,7 @@
 {{ $caCert := (include "strimziCaCert" .) }}
 
 {{ if (or .Values.strimzi.contextOperator.enabled .Values.aggregator.enabled) }}
-apiVersion: kafka.strimzi.io/v1beta2
+apiVersion: {{ include "kcc.strimziApiVersion" . }}
 kind: KafkaTopic
 metadata:
   annotations:
@@ -54,7 +54,7 @@ kind: ServiceAccount
 metadata:
   name: {{ .Release.Name }}-context-operator
 ---
-apiVersion: kafka.strimzi.io/v1beta2
+apiVersion: {{ include "kcc.strimziApiVersion" . }}
 kind: KafkaUser
 metadata:
   annotations:
