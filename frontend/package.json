@@ -23,7 +23,7 @@
     "@angular/material": "^22.3.4",
     "@angular/platform-browser": "^22.3.4",
     "@angular/router": "^22.3.4",
-    "@apollo/client": "^4.3.4",
+    "@apollo/client": "^4.3.12",
     "@ngrx/signals": "^22.0.1",
     "apollo-angular": "^14.2.0",
     "echarts": "^6.1.0",
