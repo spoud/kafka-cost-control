@@ -3,6 +3,16 @@ entries:
   kcc-strimzi:
   - apiVersion: v2
     appVersion: 0.17.0
+    created: "2026-12-29T14:30:23.549019784Z"
+    description: A Helm chart for deploying Kafka Cost Control alongside Strimzi
+    digest: 5a1c34aa1cc77c89a1af9ecacdfa68a36d604f419c7200b9a8770f8d2202f1d4
+    name: kcc-strimzi
+    type: application
+    urls:
+    - https://github.com/spoud/kafka-cost-control/releases/download/kcc-strimzi-0.9.10/kcc-strimzi-0.9.10.tgz
+    version: 0.9.10
+  - apiVersion: v2
+    appVersion: 0.17.0
     created: "2026-12-19T16:10:30.698696162Z"
     description: A Helm chart for deploying Kafka Cost Control alongside Strimzi
     digest: 7fbf24c79d9fac1ef6193aa9a0f0471a77238eb2b755807214d8c2dd846029b2
@@ -251,4 +261,4 @@ entries:
     urls:
     - https://github.com/spoud/kafka-cost-control/releases/download/kcc-strimzi-0.1.1/kcc-strimzi-0.1.1.tgz
     version: 0.1.1
-generated: "2026-12-19T16:10:30.698899358Z"
+generated: "2026-12-29T14:30:23.549134857Z"
