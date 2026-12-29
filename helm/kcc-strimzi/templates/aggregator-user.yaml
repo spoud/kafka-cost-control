@@ -6,7 +6,7 @@
 {{ $rawMetricsTopicList := split "," (include "rawMetricsTopics" .) }}
 
 {{ if .Values.aggregator.enabled -}}
-apiVersion: kafka.strimzi.io/v1beta2
+apiVersion: {{ include "kcc.strimziApiVersion" . }}
 kind: KafkaUser
 metadata:
   annotations:

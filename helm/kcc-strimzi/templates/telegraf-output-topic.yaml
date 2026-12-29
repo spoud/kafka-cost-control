@@ -4,7 +4,7 @@
 {{ $rawMetricsTopic := (include "telegrafTopic" .) }}
 
 {{- if .Values.telegraf.enabled }}
-apiVersion: kafka.strimzi.io/v1beta1
+apiVersion: {{ include "kcc.strimziApiVersion" . }}
 kind: KafkaTopic
 metadata:
   name: {{ $rawMetricsTopic }}

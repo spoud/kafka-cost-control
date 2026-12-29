@@ -24,6 +24,19 @@ An image you set in your values, such as `strimzi.contextOperator.image` for the
 variant, stays as you set it: a new chart moves only the images you leave unset. Bump it to the
 chart's `appVersion` yourself.
 
+## Upgrading to 0.9.10
+
+The chart's KafkaTopics and KafkaUsers now use `kafka.strimzi.io/v1` when the cluster serves it
+(Strimzi 0.49 and later), else `v1beta2` as before. The topics used `v1beta1` until now, and Strimzi
+1.0 serves only `v1`, so upgrade to this chart before Strimzi 1.0. Helm updates the resources in
+place: it matches them by group, kind and name, not version, so no topic is deleted and recreated.
+
+- Rendering without a cluster (`helm template`, some GitOps tools) picks `v1beta2`. Against Strimzi
+  1.0 or later, set `strimzi.apiVersion: kafka.strimzi.io/v1` or pass
+  `--api-versions kafka.strimzi.io/v1`.
+- On Strimzi 0.49 or later, also move `strimzi.contextOperator.image` off the `-v1beta2` variant
+  if you set it.
+
 ## Upgrading to 0.9.9
 
 The images move from release 0.16.0 to 0.17.0. The aggregator now runs on Quarkus 4 and on

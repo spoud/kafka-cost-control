@@ -30,7 +30,7 @@
 {{ $rawMetricsTopics := (include "rawMetricsTopics" .) }}
 
 {{ if .Values.aggregator.enabled -}}
-apiVersion: kafka.strimzi.io/v1beta1
+apiVersion: {{ include "kcc.strimziApiVersion" . }}
 kind: KafkaTopic
 metadata:
   name: {{ $pricingRulesTopic }}
@@ -43,7 +43,7 @@ spec:
   config:
     cleanup.policy: compact
 ---
-apiVersion: kafka.strimzi.io/v1beta1
+apiVersion: {{ include "kcc.strimziApiVersion" . }}
 kind: KafkaTopic
 metadata:
   name: {{ $billsTopic }}
@@ -57,7 +57,7 @@ spec:
   config:
     cleanup.policy: compact
 ---
-apiVersion: kafka.strimzi.io/v1beta1
+apiVersion: {{ include "kcc.strimziApiVersion" . }}
 kind: KafkaTopic
 metadata:
   name: {{ $aggregatedTopic }}
@@ -70,7 +70,7 @@ spec:
   config:
     retention.ms: {{ .Values.topics.aggregated.config.retentionMs }}
 ---
-apiVersion: kafka.strimzi.io/v1beta1
+apiVersion: {{ include "kcc.strimziApiVersion" . }}
 kind: KafkaTopic
 metadata:
   name: {{ $aggregatedTableFriendlyTopic }}
