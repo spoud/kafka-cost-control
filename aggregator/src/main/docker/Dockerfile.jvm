@@ -30,7 +30,7 @@
 # needs a writable /tmp that allows execution (a Kubernetes emptyDir does; with `docker run --tmpfs`
 # add `:exec`).
 ###
-FROM cgr.dev/chainguard/jre:latest@sha256:20885a734ac602d6b4e688e2c78ab3086567e2c71c9703db0601f97005cc29c7
+FROM cgr.dev/chainguard/jre:latest@sha256:54935b1967cec1e6c101f76b03d3401e208fa33a1ff10204bfca838ffb4f0cc3
 
 ENV LANG='en_US.UTF-8' LANGUAGE='en_US:en'
 ENV JAVA_TOOL_OPTIONS="-XX:MaxRAMPercentage=80.0"
